@@ -1,0 +1,20 @@
+services:
+  almanac:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ALMANAC_PORT=8080
+      - ALMANAC_DB_PATH=/app/data/almanac.db
+      # Optional BYOK LLM configuration (not required):
+      # - ALMANAC_LLM_BASE_URL=https://openrouter.ai/api/v1
+      # - ALMANAC_LLM_MODEL=google/gemini-2.0-flash-exp:free
+      # - ALMANAC_LLM_API_KEY=
+    volumes:
+      - almanac_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  almanac_data:
